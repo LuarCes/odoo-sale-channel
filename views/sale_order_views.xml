@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="sale_order_view_form_inherit_channel" model="ir.ui.view">
+        <field name="name">sale.order.form.channel</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <field name="partner_id" position="after">
+                <field name="channel_id"/>
+                <field name="credit_state"
+                    widget="badge"
+                    decoration-success="credit_state == 'available'"
+                    decoration-danger="credit_state == 'blocked'"/>
+            </field>
+        </field>
+    </record>
+
+
+    <record id="sale_order_view_list_inherit_credit" model="ir.ui.view">
+        <field name="name">sale.order.list.credit</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='partner_id']" position="after">
+                <field name="credit_state"
+                    widget="badge"
+                    decoration-success="credit_state == 'available' "
+                    decoration-danger="credit_state == 'blocked' "/>
+            </xpath>
+        </field> 
+    </record>
+
+
+
+    <record id="sale_order_view_search_inherit_channel" model="ir.ui.view">
+        <field name="name">sale.order.search.channel</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_sales_order_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//search" position="inside">
+                <field name="channel_id" />
+                <filter string="Canal de venta"
+                        name="group_by_channel"
+                        context="{'group_by':'channel_id'}"/>
+            </xpath>
+        </field>
+    </record>
+
+
+</odoo>
